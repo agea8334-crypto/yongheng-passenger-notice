@@ -225,7 +225,38 @@
   #elevClose{margin-top:14px;}
   .e-tip{margin-top:10px;font-size:11px;color:#6f7a80;letter-spacing:.1em;}
   .btn,.choice,.fbtn,#actBtn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;}
+  /* ---------- 乘客须知 · 纸条收集 ---------- */
+  #ruleList .rule-item{position:relative;padding:9px 10px 9px 38px;margin:0 0 6px;border:1px solid #1e2e38;background:#0e1820;font-size:14px;line-height:1.8;color:#d9d1c0;}
+  #ruleList .rule-item .rn{position:absolute;left:10px;top:9px;color:#e8b25a;font-weight:700;}
+  #ruleList .rule-item.locked{color:#5d6971;background:#0b1218;border-color:#17232b;}
+  #ruleList .rule-item.locked .rn{color:#4d5a63;}
+  #ruleList .rule-item.odd{border-color:#3a2c18;background:#15130d;}
+  #ruleList .rule-item.bonus{border-color:#2a3a46;background:#0e1a24;}
+  #ruleList .rule-item.custom{border-color:#3a2c18;background:#15130d;}
+  #ruleList .rule-item .writeBtn{display:block;margin-top:8px;}
+  #ruleProgress{text-align:center;font-family:"Fusion Pixel 12px Proportional SC","SimSun",monospace;font-size:12px;color:#7f8a91;letter-spacing:.12em;margin-bottom:14px;}
+  #toast{position:absolute;left:50%;top:10px;transform:translateX(-50%) translateY(-10px);z-index:9;background:rgba(8,14,20,.94);border:1px solid #e8b25a;color:#ffe3a8;font-family:"Fusion Pixel 12px Proportional SC","SimSun",monospace;font-size:12px;letter-spacing:.06em;padding:6px 14px;opacity:0;transition:opacity .25s, transform .25s steps(3);pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;box-shadow:0 3px 0 rgba(0,0,0,.5);}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+  #writeModal{position:fixed;inset:0;z-index:24;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,5,8,.8);}
+  #writeBox{width:min(420px,100%);background:#0b1319;border:2px solid #3a4f5c;box-shadow:0 0 0 2px #05090c, 0 20px 50px rgba(0,0,0,.8);padding:18px 16px 16px;text-align:center;}
+  #writeBox h3{margin:0 0 6px;font-family:"Fusion Pixel 12px Proportional SC","SimSun",monospace;font-size:24px;font-weight:400;letter-spacing:.16em;color:#f0e3c2;}
+  #writeBox .w-note{font-size:12px;color:#8a959c;line-height:1.8;margin-bottom:10px;}
+  #writeInput{width:100%;min-height:84px;resize:none;background:#0e1820;border:2px solid #2c414e;color:#e8e0cc;font-family:"SimSun","Songti SC",monospace;font-size:14px;line-height:1.7;padding:10px;outline:none;}
+  #writeInput:focus{border-color:#e8b25a;}
+  #writeBox .w-btns{display:flex;gap:8px;justify-content:center;margin-top:12px;}
+  /* ---------- 手机横屏提示 ---------- */
+  #rotateGate{display:none;position:fixed;inset:0;z-index:99;background:#05080c;color:#f0e3c2;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px;}
+  .rg-phone{width:62px;height:104px;border:3px solid #e8b25a;border-radius:12px;position:relative;animation:rotPhone 1.9s ease-in-out infinite;box-shadow:0 0 0 2px #0c151c, 0 0 22px rgba(232,178,90,.2);}
+  .rg-phone::after{content:"";position:absolute;left:50%;bottom:6px;width:18px;height:3px;margin-left:-9px;background:#e8b25a;border-radius:2px;}
+  @keyframes rotPhone{0%,18%{transform:rotate(0deg);}56%,84%{transform:rotate(90deg);}100%{transform:rotate(0deg);}}
+  .rg-title{font-family:"Fusion Pixel 12px Proportional SC","SimSun",monospace;font-size:24px;letter-spacing:.2em;color:#f0e3c2;}
+  .rg-sub{font-size:13px;color:#9aa4ab;letter-spacing:.06em;line-height:1.8;max-width:300px;}
+  @media (orientation:portrait) and (pointer:coarse) and (max-width:600px){ #rotateGate{display:flex;} }
   @media (max-width:560px){
+    #ruleList .rule-item{font-size:13px;padding:8px 8px 8px 32px;}
+    #ruleList .rule-item .rn{left:8px;top:8px;}
+    #writeBox{padding:14px 12px 12px;}
+    #toast{font-size:11px;top:6px;padding:5px 10px;}
     body{align-items:flex-start;height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow:hidden;padding-top:max(8px, env(safe-area-inset-top));padding-right:max(8px, env(safe-area-inset-right));padding-bottom:max(8px, env(safe-area-inset-bottom));padding-left:max(8px, env(safe-area-inset-left));}
     #frame{height:100%;max-height:100%;}
     #hud{margin-bottom:6px;align-items:center;}
@@ -255,7 +286,7 @@
     #controls{gap:8px;margin-top:8px;}
     #controls .btn.small{flex:1 1 0;}
     .padhint{display:none;}
-    #hint{top:8px;bottom:auto;max-width:88%;font-size:11px;padding:5px 10px;}
+    #hint{top:40px;bottom:auto;max-width:88%;font-size:11px;padding:5px 10px;}
     #modal{padding:10px;}
     #modalBox{padding:14px 12px 16px;}
     #modalBox h2{font-size:24px;letter-spacing:.14em;}
@@ -289,7 +320,7 @@
     #joyBase{width:100px;height:100px;left:8px;bottom:8px;}
     #joyKnob{width:44px;height:44px;margin:-22px 0 0 -22px;}
     #actBtn{width:76px;height:76px;font-size:15px;right:10px;bottom:10px;}
-    #hint{top:8px;bottom:auto;max-width:88%;}
+    #hint{top:40px;bottom:auto;max-width:88%;}
     .padhint{display:none;}
   }
   @media (pointer:coarse) and (max-width:380px){
@@ -350,13 +381,20 @@
       <button id="actBtn" type="button">互动</button>
     </div>
     <div id="hint"></div>
+    <div id="toast"></div>
+
+    <div id="rotateGate">
+      <div class="rg-phone"></div>
+      <div class="rg-title">请横屏游玩</div>
+      <div class="rg-sub">请把手机横过来<br>以获得完整的邮轮截面视野</div>
+    </div>
 
     <div id="titleScreen" class="overlay">
       <div class="t-sub">长篇规则怪谈 · 像素探索游戏</div>
       <h1>永生号乘客须知</h1>
       <p class="t-warn">请勿在二十二时整阅读</p>
       <button id="startBtn" class="btn big" type="button">登 船</button>
-      <p class="t-tip">用摇杆在十四层甲板的竖截面里自由探索<br>找到每日异象 · 依据十三条须知活过七夜</p>
+      <p class="t-tip">须知没有印在手册上——它们被撕成纸条，散落在船的各处<br>靠对话、异象与自己的笔，集齐十三条并活过七夜</p>
     </div>
 
     <div id="endScreen" class="overlay hidden">
@@ -374,7 +412,7 @@
     <div id="choices"></div>
     <div id="controls">
       <span class="padhint">WASD / 方向键移动 · 电梯旁按 ↑ 或 E</span>
-      <button id="bookBtn" class="btn small" type="button">📖 乘客须知</button>
+      <button id="bookBtn" class="btn small" type="button">📖 乘客须知 0/13</button>
       <button id="soundBtn" class="btn small" type="button">♪ 声音：开</button>
     </div>
   </div>
@@ -383,8 +421,8 @@
 <div id="modal" class="hidden">
   <div id="modalBox">
     <h2>永生号乘客须知</h2>
-    <div class="m-sub">第九版 · 二〇二四年三月 · 客运部</div>
-    <ol id="ruleList"></ol>
+    <div class="m-sub" id="ruleProgress">第九版 · 二〇二四年三月 · 客运部</div>
+    <div id="ruleList"></div>
     <div class="m-foot">
       <b>本船共有十四层甲板。</b><br>
       祝您旅途愉快。
@@ -400,6 +438,18 @@
     <div id="elevGrid"></div>
     <div class="e-tip">按钮面板上，11 的下面是 13。</div>
     <button id="elevClose" class="btn small" type="button">关 门</button>
+  </div>
+</div>
+
+<div id="writeModal" class="hidden">
+  <div id="writeBox">
+    <h3>第十四条</h3>
+    <div class="w-note">你自己写下的规则，会夹进这本须知里。<br>（可以修改下面的文字）</div>
+    <textarea id="writeInput" maxlength="72" rows="3" placeholder="写一条你想加上的规则……"></textarea>
+    <div class="w-btns">
+      <button id="saveRuleBtn" class="btn small" type="button">写 好 了</button>
+      <button id="cancelRuleBtn" class="btn small" type="button">再 想 想</button>
+    </div>
   </div>
 </div>
 
@@ -1342,15 +1392,121 @@ const RULES = [
   '当船身剧烈摇晃、广播告知“本船一切正常”时，请立即返回客舱，穿好救生衣，坐在床上，不要前往集合站。集合站的广播是给船员的。',
   '本船没有“第〇天”。如果您的手册、日历或手机日期上出现了“第〇天”，请立刻撕下那一页或删除那条记录，并将它投入马桶冲走。'
 ];
-(function buildRules(){
-  const ol = $('ruleList');
-  RULES.forEach(function(text, i){
-    const li = document.createElement('li');
-    li.textContent = text;
-    if(i === 10 || i === 11) li.className = 'odd';
-    ol.appendChild(li);
-  });
-})();
+const RULE_NUMS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三'];
+const LAUNDRY_RULES = [
+  '洗衣机共二十四台，编号一至二十四。没有零号机。',
+  '如果零号机在转，请等它停下，取出里面的东西，晾干，叠好，放回原处。',
+  '不要打开还亮着红光的洗衣机。'
+];
+const DEFAULT_RULE14 = '当本船抵达港口时，请允许全体乘客下船。下船的时候，船上和岸上的人都不要清点人数。';
+let toastTimer = null;
+function showToast(text){
+  const el = $('toast');
+  if(!el) return;
+  el.textContent = text;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 2200);
+}
+function ruleAcquiredCount(){
+  let n = 0;
+  for(let i = 1; i <= 13; i++){ if(S.hasRule[String(i)]) n++; }
+  return n;
+}
+function updateBookBtn(){
+  const b = $('bookBtn');
+  if(b) b.textContent = '📖 乘客须知 ' + ruleAcquiredCount() + '/13';
+}
+function grantRule(key){
+  if(key == null) return false;
+  const k = String(key);
+  if(S.hasRule[k]) return false;
+  S.hasRule[k] = true;
+  updateBookBtn();
+  renderRulebook();
+  if(k === 'L') showToast('获得纸条 · 洗衣房须知');
+  else if(k === '14') showToast('写下 · 第十四条');
+  else showToast('获得纸条 · 第' + (RULE_NUMS[parseInt(k, 10) - 1] || k) + '条须知');
+  return true;
+}
+function openWriteModal(){
+  if(!S.canWrite) return;
+  const m = $('writeModal');
+  if(!m) return;
+  const inp = $('writeInput');
+  inp.value = S.customRule || DEFAULT_RULE14;
+  m.classList.remove('hidden');
+  hideHint();
+  setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 60);
+}
+function closeWriteModal(){
+  const m = $('writeModal');
+  if(m) m.classList.add('hidden');
+}
+function saveCustomRule(){
+  const inp = $('writeInput');
+  let txt = (inp.value || '').replace(/\s+/g, ' ').trim();
+  if(!txt) txt = DEFAULT_RULE14;
+  if(txt.length > 72) txt = txt.slice(0, 72);
+  S.customRule = txt;
+  S.hasRule['14'] = true;
+  closeWriteModal();
+  sfxOk();
+  updateBookBtn();
+  renderRulebook();
+  showToast('写下 · 第十四条');
+  setNarrative('你把纸条折好，夹进手册。\n第十四条——是你自己写下的：\n“' + txt + '”');
+}
+function renderRulebook(){
+  const box = $('ruleList');
+  if(!box || !S.hasRule) return;
+  box.innerHTML = '';
+  for(let i = 0; i < RULES.length; i++){
+    const key = String(i + 1);
+    const have = !!S.hasRule[key];
+    const d = document.createElement('div');
+    d.className = 'rule-item' + (have ? '' : ' locked') + ((i === 10 || i === 11) ? ' odd' : '');
+    const num = document.createElement('span');
+    num.className = 'rn';
+    num.textContent = RULE_NUMS[i] + '、';
+    const txt = document.createElement('span');
+    txt.textContent = have ? RULES[i] : '（尚未找到这张纸条。）';
+    d.appendChild(num); d.appendChild(txt);
+    box.appendChild(d);
+  }
+  if(S.hasRule['L']){
+    const d = document.createElement('div');
+    d.className = 'rule-item bonus';
+    const num = document.createElement('span');
+    num.className = 'rn';
+    num.textContent = '附';
+    const txt = document.createElement('span');
+    txt.textContent = '洗衣房须知（墙上的纸）：' + LAUNDRY_RULES.join(' ');
+    d.appendChild(num); d.appendChild(txt);
+    box.appendChild(d);
+  }
+  const c = document.createElement('div');
+  c.className = 'rule-item custom' + ((S.customRule || S.canWrite) ? '' : ' locked');
+  const cn = document.createElement('span');
+  cn.className = 'rn';
+  cn.textContent = '十四、';
+  const ct = document.createElement('span');
+  if(S.customRule) ct.textContent = S.customRule + '（你写的）';
+  else if(S.canWrite) ct.textContent = '（你找到了空白纸条和笔，还没有写下这一条。）';
+  else ct.textContent = '（尚未找到书写用的空白纸条。）';
+  c.appendChild(cn); c.appendChild(ct);
+  if(S.canWrite){
+    const b = document.createElement('button');
+    b.className = 'btn small writeBtn';
+    b.type = 'button';
+    b.textContent = S.customRule ? '改 写 第 十 四 条' : '写 一 条 自 己 的 规 则';
+    b.addEventListener('click', function(){ modal.classList.add('hidden'); openWriteModal(); });
+    c.appendChild(b);
+  }
+  box.appendChild(c);
+  const prog = $('ruleProgress');
+  if(prog) prog.textContent = '第九版 · 二〇二四年三月 · 客运部　｜　已找到 ' + ruleAcquiredCount() + ' / 13 条';
+}
 
 /* ============================================================
    事件数据
@@ -1512,6 +1668,11 @@ const EVENTS = {
 };
 
 Object.keys(EVENTS).forEach(function(k){ EVENTS[k].id = k; });
+const EVENT_RULES = {
+  e_name: '1', e_15f: '2', e_knock: '3', e_dish: '4', e_gold: '5', e_pool: '6', e_vest: '7',
+  e_kids: '8', e_theater: '9', e_mother: '10', e_rock: '12', e_day0: '13', e_laundry: 'L', e_swap: '7', e_doctor: '1'
+};
+Object.keys(EVENTS).forEach(function(k){ if(EVENT_RULES[k]) EVENTS[k].gives = EVENT_RULES[k]; });
 
 const ENDINGS = {
   perfect: {
@@ -1592,13 +1753,28 @@ const DECKS = {
   ]}
 };
 
+/* 船体截面轮廓：各层内舱的左右边界（上层建筑收窄、船艏船艉外扩、船底内收） */
+const HULL_EXT = {
+  14: [150, 330], 13: [120, 365], 11: [92, 400], 10: [76, 420], 9: [68, 432], 8: [62, 438], 7: [60, 442],
+  6: [64, 438], 5: [70, 432], 4: [78, 424], 3: [90, 414], 2: [104, 400], 1: [126, 380]
+};
+Object.keys(HULL_EXT).forEach(function(k){
+  const d = parseInt(k, 10), e = HULL_EXT[k];
+  DECKS[d].rooms[0].x0 = e[0]; DECKS[d].rooms[0].x1 = 228;
+  DECKS[d].rooms[1].x0 = 252; DECKS[d].rooms[1].x1 = e[1];
+});
+function deckBounds(deck){
+  const e = HULL_EXT[deck] || [64, 416];
+  return [e[0] + 8, e[1] - 8];
+}
+
 /* 事件在船上的位置（不含电梯事件 e_15f） */
 const EVENT_LOC = {
   e_name: { deck: 8, x: 336 },
   e_dish: { deck: 9, x: 330 },
   e_gold: { deck: 8, x: 300 },
   e_pool: { deck: 7, x: 130 },
-  e_vest: { deck: 8, x: 190 },
+  e_vest: { deck: 8, x: 200 },
   e_kids: { deck: 5, x: 120 },
   e_theater: { deck: 10, x: 340 },
   e_mother: { deck: 8, x: 386 },
@@ -1613,18 +1789,17 @@ const NIGHT_POOL = ['e_knock', 'e_rock', 'e_day0'];
 
 /* 可自由查看的说明点 */
 const FLAVORS = [
-  { deck: 14, x: 150, label: '驾驶台的门', text: '门从里面锁着。门缝里透出一点红光，像有人在里面翻一本很厚的册子。' },
+  { deck: 14, x: 185, label: '驾驶台的门', text: '门从里面锁着。门缝里透出一点红光，像有人在里面翻一本很厚的册子。' },
   { deck: 14, x: 300, label: '烟囱', text: '烟囱在冒烟。烟很淡，往船尾的方向斜。' },
-  { deck: 13, x: 110, label: '观景廊', text: '从这里能看见整艘船的航迹。海面很平，像一张没有折过的纸。' },
+  { deck: 13, x: 160, label: '观景廊', text: '从这里能看见整艘船的航迹。海面很平，像一张没有折过的纸。' },
   { deck: 13, x: 330, label: '日光浴场', text: '躺椅都空着。有一张上面留着一个人形的凹痕，还没弹回来。' },
-  { deck: 11, x: 350, label: '水手长', text: '水手长靠着救生艇，没有看你。“九点前来。过了九点，我不管。”他说。' },
   { deck: 11, x: 120, label: '救生艇', text: '六艘救生艇，都放下来了半截。艇身上刷着编号：1 到 6。' },
   { deck: 10, x: 110, label: '海报', text: '《归航》的海报。演职员表上，主演一栏空着。' },
   { deck: 10, x: 380, label: '舞台侧门', text: '侧门的缝里透出一点光。有人在里面一遍一遍地念台词。' },
   { deck: 9, x: 200, label: '餐台', text: '餐台上的菜都还热着。你拿起夹子，又放下了——你一点也不饿。' },
   { deck: 9, x: 380, label: '邻桌', text: '邻桌的客人一直低着头喝汤，勺子碰着碗沿，一声，一声。' },
-  { deck: 8, x: 164, label: '舷窗', text: '舷窗外是黑的海。偶尔有一道白光过去，像鲸的腹部，很快。' },
-  { deck: 8, x: 192, label: '铜牌', text: '衣柜门内侧钉着一块铜牌。十三条须知，字口很深。第十一、十二条的字比别的略小。' },
+  { deck: 8, x: 158, label: '舷窗', text: '舷窗外是黑的海。偶尔有一道白光过去，像鲸的腹部，很快。' },
+  { deck: 8, x: 174, label: '铜牌', text: '衣柜门内侧钉着一块铜牌。十三条须知，字口很深。第十一、十二条的字比别的略小。' },
   { deck: 7, x: 300, label: '躺椅', text: '躺椅上搭着一条毛巾，还是湿的。' },
   { deck: 7, x: 370, label: '扶手', text: '扶手上缠着一圈防滑胶皮，磨白了两道，正好是放手的位置。' },
   { deck: 6, x: 110, label: '“乘客止步”', text: '铁门上贴着“乘客止步”。门后有人在数数，数得很慢。' },
@@ -1635,10 +1810,42 @@ const FLAVORS = [
   { deck: 4, x: 330, label: '病床', text: '两张病床都铺得整整齐齐。枕头上各有一个浅浅的头印。' },
   { deck: 3, x: 100, label: '洗衣机', text: '二十四台洗衣机，编号一到二十四。你数了两遍——没有零号。' },
   { deck: 3, x: 390, label: '零号机', text: '墙角那台没有编号的机器在转。小红灯亮着，不闪。' },
-  { deck: 2, x: 90, label: '冷库', text: '冷库的门开着一条缝。温度计显示：零下十八度。' },
+  { deck: 2, x: 150, label: '冷库', text: '冷库的门开着一条缝。温度计显示：零下十八度。' },
   { deck: 2, x: 340, label: '冷库走廊', text: '墙上的霜被人抠掉了一块，抠出一个字的形状。你不认识那个字。' },
-  { deck: 1, x: 110, label: '机舱门', text: '机舱的门从外面锁着。门上的小窗里，有红灯在闪。' },
+  { deck: 1, x: 170, label: '机舱门', text: '机舱的门从外面锁着。门上的小窗里，有红灯在闪。' },
   { deck: 1, x: 340, label: '底舱', text: '底舱的积水没过了脚踝。水里有什么东西碰了一下你的小腿，很轻。' }
+];
+
+/* 散落的纸条：靠近后可直接捡起，获得对应须知 */
+const NOTES = [
+  { id: 'note_drawer', deck: 8, x: 132, rule: '3', label: '客舱抽屉里的纸条' },
+  { id: 'note_elev', deck: 8, x: 214, rule: '11', label: '电梯旁墙上的纸条' },
+  { id: 'note_corridor', deck: 8, x: 408, rule: '10', label: '走廊公告栏的纸条' },
+  { id: 'note_buffet', deck: 9, x: 160, rule: '4', label: '餐台上的纸条' },
+  { id: 'note_pool', deck: 7, x: 335, rule: '12', label: '躺椅上的纸条' },
+  { id: 'note_laundry', deck: 3, x: 140, rule: '13', label: '洗衣房留下的纸条' },
+  { id: 'note_kids', deck: 5, x: 170, rule: '8', label: '球池里的纸条' },
+  { id: 'note_theater', deck: 10, x: 408, rule: '9', label: '观众席上的纸条' }
+];
+
+/* NPC：交谈后获得须知纸条；同一张纸条只能拿一次 */
+const NPCS = [
+  { id: 'npc_oldmai', deck: 6, x: 300, name: '老麦', rule: '2', color: '#5a4634',
+    line: '“十四层甲板，电梯里却没有 12。要是电梯停在了十五层——别出去，别出声，按关门键。”', again: '老麦含着烟，眯眼看了看电梯的方向。' },
+  { id: 'npc_bosun', deck: 11, x: 350, name: '水手长', rule: '7', color: '#3f5d7a',
+    line: '“救生衣上要是多了别人的名字，九点前送到这儿来。过了九点，我就不管了。”', again: '水手长靠着救生艇，不再说话。' },
+  { id: 'npc_doctor', deck: 4, x: 190, name: '值班医生', rule: '1', color: '#e6e1d3',
+    line: '“客舱号可以报，姓名别报。上个月的病历本上，多了好几个多嘴的人。”', again: '医生低头写病历，没再理你。' },
+  { id: 'npc_lifeguard', deck: 7, x: 270, name: '救生员', rule: '6', color: '#b8402f',
+    line: '“池水要是发甜，马上上来。别问为什么——问的人都没上来。”', again: '救生员望着池水出神。' },
+  { id: 'npc_usher', deck: 10, x: 300, name: '剧院引导员', rule: '9', color: '#6a3a46',
+    line: '“《归航》好看，可别连着看超过三晚。第四晚的戏，是给台上的人看的。”', again: '引导员把节目单翻到背面，没说话。' },
+  { id: 'npc_waiter', deck: 9, x: 260, name: '餐厅服务员', rule: '5', color: '#1c2f42',
+    line: '“金色铭牌的，别看他脸，也别搭话。茶递过来就接着——不接，他可是要生气的。”', again: '服务员忙着擦杯子，没抬头。' },
+  { id: 'npc_kids', deck: 5, x: 205, name: '乐园管理员', rule: '8', color: '#7a5a9a',
+    line: '“要是孩子说认识了个穿白鲸衣服的阿姨，别问名字，也别再让他进去。”', again: '管理员把乐园的门带上了。' },
+  { id: 'npc_laundry', deck: 3, x: 200, name: '洗衣房阿姨', rule: 'L', color: '#4a5a66',
+    line: '“零号机要是自己在转，就等它停，取出来，晾干叠好放回原处。别开亮红灯的。”', again: '阿姨把最后一件衬衫叠好，放进筐里。' }
 ];
 
 /* ============================================================
@@ -1665,7 +1872,12 @@ const S = {
   lastOk: false,
   glitch: 0,
   flash: 0,
-  locKey: ''
+  locKey: '',
+  hasRule: {},
+  customRule: '',
+  canWrite: false,
+  collectedNotes: {},
+  talkedNpcs: {}
 };
 
 let typeTimer = null, typing = false, typeDone = null;
@@ -1760,6 +1972,11 @@ function startGame(){
   initAudio();
   S.day = 0;
   S.violations = 0;
+  S.hasRule = {};
+  S.customRule = '';
+  S.canWrite = false;
+  S.collectedNotes = {};
+  S.talkedNpcs = {};
   S.dailyOrder = shuffle(DAILY_POOL.slice());
   S.dailyCursor = 0;
   S.nightOrder = buildNightOrder();
@@ -1776,6 +1993,10 @@ function startGame(){
   choicesEl.innerHTML = '';
   tasksEl.innerHTML = '';
   narrativeEl.textContent = '';
+  closeWriteModal();
+  modal.classList.add('hidden');
+  renderRulebook();
+  updateBookBtn();
   updateHUD();
   startDay(1);
 }
@@ -1815,7 +2036,7 @@ function startDay(n){
   updateDayTasks();
   updateExploreStatus(true);
   if(n === 1){
-    setNarrative('第 1 天。船离港了，海面很平。\n用摇杆在船上走动，找到今日的异象，靠近后按「互动」。');
+    setNarrative('第 1 天。船离港了，海面很平。\n须知没有印在手册上——它们被撕成纸条，散落在船的各处。\n捡纸条、和船上的人说话，靠近后按「互动」。');
   } else {
     setNarrative('第 ' + n + ' 天。\n你在 0817 的床上醒来。今天的船，和昨天不太一样。');
   }
@@ -1911,6 +2132,7 @@ function choose(i){
 
 function nextStep(){
   if(S.mode !== 'result') return;
+  if(S.event && S.event.gives) grantRule(S.event.gives);
   if(S.violations >= S.maxViolations){
     showEnding('caught');
     return;
@@ -1998,12 +2220,28 @@ function getNearby(){
   }
   // 3. 客舱床铺
   if(S.deck === 8 && Math.abs(S.px - 98) < 18){
-    return {
-      type: 'bed',
-      label: S.dailyQueue.length ? '床铺（还有异象未处理）' : '上床休息'
-    };
+    return { type: 'bed', label: S.dailyQueue.length ? '床铺（还有异象未处理）' : '上床休息' };
   }
-  // 4. 说明点
+  // 4. NPC
+  for(let i = 0; i < NPCS.length; i++){
+    const n = NPCS[i];
+    if(n.deck === S.deck && Math.abs(S.px - n.x) < 14){
+      return { type: 'npc', id: n.id, label: (S.talkedNpcs[n.id] ? '再聊两句 · ' : '交谈 · ') + n.name };
+    }
+  }
+  // 5. 散落的纸条
+  for(let i = 0; i < NOTES.length; i++){
+    const n = NOTES[i];
+    if(S.collectedNotes[n.id]) continue;
+    if(n.deck === S.deck && Math.abs(S.px - n.x) < 14){
+      return { type: 'note', id: n.id, label: '捡起 · ' + n.label };
+    }
+  }
+  // 6. 客舱书桌（写自己的规则）
+  if(S.deck === 8 && Math.abs(S.px - 174) < 13){
+    return { type: 'desk', label: S.canWrite ? (S.customRule ? '书桌（改写第十四条）' : '书桌 · 写一条自己的规则') : '书桌（空白纸条与笔）' };
+  }
+  // 7. 说明点
   for(let i = 0; i < FLAVORS.length; i++){
     const f = FLAVORS[i];
     if(f.deck === S.deck && Math.abs(S.px - f.x) < 14){
@@ -2016,10 +2254,7 @@ function getNearby(){
 function interact(){
   if(S.mode !== 'explore' || elevOpen) return;
   const n = getNearby();
-  if(!n){
-    setNarrative('这里没有什么特别的。');
-    return;
-  }
+  if(!n){ setNarrative('这里没有什么特别的。'); return; }
   if(n.type === 'event'){
     sfxClick();
     openEvent(n.id, 'daily');
@@ -2032,6 +2267,57 @@ function interact(){
       narrativeEl.textContent = '还有不对劲的地方没有处理完。先去看看上面的提示吧。';
     } else {
       startNight();
+    }
+  } else if(n.type === 'npc'){
+    sfxClick();
+    const npc = NPCS.filter(function(x){ return x.id === n.id; })[0];
+    if(!npc) return;
+    const first = !S.talkedNpcs[npc.id];
+    S.talkedNpcs[npc.id] = true;
+    if(first){
+      let text = npc.name + '：' + npc.line;
+      if(npc.rule){
+        if(npc.rule === 'L'){
+          const had = !!S.hasRule['L'];
+          S.hasRule['L'] = true;
+          updateBookBtn();
+          renderRulebook();
+          if(!had) showToast('获得纸条 · 洗衣房须知');
+          text += '\n\n【墙上的纸】洗衣房须知：\n' + LAUNDRY_RULES.join('\n');
+        } else {
+          const had = !!S.hasRule[npc.rule];
+          S.hasRule[npc.rule] = true;
+          updateBookBtn();
+          renderRulebook();
+          if(!had) showToast('获得纸条 · 第' + RULE_NUMS[parseInt(npc.rule, 10) - 1] + '条须知');
+          text += '\n\n【他塞给你一张纸条】\n' + RULES[parseInt(npc.rule, 10) - 1];
+        }
+      }
+      setNarrative(text);
+    } else {
+      setNarrative(npc.name + '：' + npc.again);
+    }
+  } else if(n.type === 'note'){
+    sfxClick();
+    const note = NOTES.filter(function(x){ return x.id === n.id; })[0];
+    if(!note) return;
+    S.collectedNotes[note.id] = true;
+    grantRule(note.rule);
+    const txt = note.rule === 'L' ? LAUNDRY_RULES.join('\n') : RULES[parseInt(note.rule, 10) - 1];
+    const num = note.rule === 'L' ? '洗衣房须知' : ('须知第' + RULE_NUMS[parseInt(note.rule, 10) - 1] + '条');
+    setNarrative('你捡起一张纸条——' + note.label + '。\n\n“' + txt + '”\n\n（已收入《乘客须知》：' + num + '）');
+    renderRulebook();
+    updateBookBtn();
+  } else if(n.type === 'desk'){
+    sfxClick();
+    if(!S.canWrite){
+      S.canWrite = true;
+      renderRulebook();
+      updateBookBtn();
+      showToast('获得空白纸条和一支笔');
+      setNarrative('你在书桌抽屉里找到一叠空白纸条和一支圆珠笔。\n现在你可以写下一条自己的规则了——\n再按一次「互动」，或者打开《乘客须知》最下面的“十四、”。');
+    } else {
+      openWriteModal();
     }
   } else if(n.type === 'flavor'){
     sfxClick();
@@ -2118,30 +2404,30 @@ function travelTo(deck){
    竖截面绘制
    ============================================================ */
 function drawDeckRow(t, deckNo, top){
+  const e = HULL_EXT[deckNo];
+  const xl = e[0], xr = e[1];
   const y0 = top + 1, yf = top + 20;
   // 舱内底色
-  R(64, y0, 352, 19, '#14222c');
+  R(xl, y0, xr - xl, 19, '#14222c');
   // 各房间
   const rooms = DECKS[deckNo].rooms;
-  rooms.forEach(function(room){
-    drawRoom(t, room.kind, room.x0, room.x1, top);
-  });
+  rooms.forEach(function(room){ drawRoom(t, room.kind, room.x0, room.x1, top); });
   // 隔墙
   R(228, y0, 2, 21, '#0b1218');
   R(250, y0, 2, 21, '#0b1218');
-  R(63, y0, 2, 21, '#0b1218');
-  R(416, y0, 2, 21, '#0b1218');
+  R(xl - 2, y0, 2, 21, '#0b1218');
+  R(xr, y0, 2, 21, '#0b1218');
   // 甲板地面
-  R(64, yf, 352, 2, '#5a6a76');
-  R(64, yf, 352, 1, '#93a5b1');
+  R(xl, yf, xr - xl, 2, '#5a6a76');
+  R(xl, yf, xr - xl, 1, '#93a5b1');
   // 天花板线
-  R(64, y0, 352, 1, '#0a1117');
-  // 层数
-  ctx.fillStyle = '#c9b78d';
+  R(xl, y0, xr - xl, 1, '#0a1117');
+  // 层数（写在船壳上）
+  ctx.fillStyle = (top >= 242) ? '#ffd8c2' : '#13212b';
   ctx.font = '7px "Courier New",monospace';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(String(deckNo), 54, top + 11);
+  ctx.fillText(String(deckNo), xl - 3.5, top + 11);
   ctx.textBaseline = 'alphabetic';
   // 电梯井
   R(230, y0, 20, 21, '#080f14');
@@ -2160,10 +2446,10 @@ function drawDeckRow(t, deckNo, top){
     R(236, y0 + 9, 8, 12, '#0a1116');
     R(236, y0 + 9, 8, 1, '#22323d');
   }
-  // 侧壁上的待处理异象提示
+  // 外侧船壳上的待处理异象提示
   if(pendingOnDeck(deckNo) && deckNo !== S.deck){
     const pulse = 0.5 + 0.5 * Math.sin(t * 4);
-    R(42, top + 9, 3, 3, pulse > 0.5 ? '#ffb347' : '#a86a1e');
+    R(xl - 10, top + 9, 3, 3, pulse > 0.5 ? '#ffb347' : '#a86a1e');
   }
   // 电梯事件提示
   if(deckNo === S.deck && S.dailyQueue.indexOf('e_15f') >= 0 && S.mode === 'explore'){
@@ -2190,7 +2476,7 @@ function drawRoom(t, kind, x0, x1, top){
       ctx.globalAlpha = 1;
       R(x0 + 20, yf - 7, w - 40, 7, '#2c3a44');
       R(x0 + 24, yf - 9, 30, 3, '#1a2630');
-      for(let i = 0; i < 6; i++) R(x0 + 30 + i * 18, yf - 8, 3, 2, i % 2 ? '#e8b25a' : '#4fa6b8');
+      for(let i = 0; i < 5; i++) R(x0 + 26 + i * ((w - 52) / 4), yf - 8, 3, 2, i % 2 ? '#e8b25a' : '#4fa6b8');
       C(x0 + w / 2, yf - 9, 4, '#5a6a76');
       break;
     }
@@ -2296,6 +2582,12 @@ function drawRoom(t, kind, x0, x1, top){
       R(x0 + 66, yf - 6, 8, 6, '#3a2a22');
       R(x0 + 66, yf - 10, 8, 2, '#8a7442');
       R(x0 + 63, yf - 13, 14, 3, '#e8c27a');
+      // 书桌（写自己的规则）
+      R(x0 + 108, yf - 6, 22, 2, '#3a3028');
+      R(x0 + 110, yf - 4, 2, 4, '#3a3028');
+      R(x0 + 126, yf - 4, 2, 4, '#3a3028');
+      R(x0 + 114, yf - 9, 8, 3, '#f2ead6');
+      R(x0 + 118, yf - 12, 1, 4, '#c9a35f');
       break;
     }
     case 'corridor': {
@@ -2400,9 +2692,9 @@ function drawRoom(t, kind, x0, x1, top){
       R(x0 + 80, y0 + 7, 8, 4, '#b8402f');
       R(x0 + 100, yf - 14, 22, 14, '#33434e');
       R(x0 + 106, yf - 9, 10, 1, '#8a9aa5');
-      R(x0 + 132, yf - 7, 22, 2, '#3a3028');
-      R(x0 + 140, yf - 5, 2, 5, '#3a3028');
-      R(x0 + 137, yf - 11, 10, 3, '#6a5a3a');
+      R(x0 + w - 34, yf - 7, 22, 2, '#3a3028');
+      R(x0 + w - 26, yf - 5, 2, 5, '#3a3028');
+      R(x0 + w - 29, yf - 11, 10, 3, '#6a5a3a');
       break;
     }
     case 'infirmary2': {
@@ -2418,7 +2710,7 @@ function drawRoom(t, kind, x0, x1, top){
     }
     case 'laundry': {
       R(x0, y0, w, yf - y0, '#131c23');
-      for(let i = 0; i < 4; i++){
+      for(let i = 0; i < Math.min(4, Math.floor((w - 12) / 38)); i++){
         const mx = x0 + 10 + i * 38;
         R(mx, y0 + 4, 32, 15, '#2c3942');
         R(mx, y0 + 4, 32, 3, '#3a4a55');
@@ -2455,10 +2747,10 @@ function drawRoom(t, kind, x0, x1, top){
       C(x0 + 20, yf - 6, 3, '#4a5a66');
       C(x0 + 36, yf - 6, 3, '#4a5a66');
       R(x0, y0 + 3, w, 2, '#2a3a44');
-      R(x0 + 96, yf - 13, 26, 13, '#26323b');
-      R(x0 + 100, yf - 17, 18, 4, '#1c262e');
-      for(let i = 0; i < 4; i++) R(x0 + 100 + i * 5, yf - 17, 1, 17, '#18222a');
-      C(x0 + 108, yf - 8, 3, '#3fae6a');
+      R(x0 + w - 42, yf - 13, 26, 13, '#26323b');
+      R(x0 + w - 38, yf - 17, 18, 4, '#1c262e');
+      for(let i = 0; i < 4; i++) R(x0 + w - 38 + i * 5, yf - 17, 1, 17, '#18222a');
+      C(x0 + w - 30, yf - 8, 3, '#3fae6a');
       R(x0, yf - 2, w, 2, '#0f2a3a');
       R(x0 + 8 + Math.sin(t * 1.5) * 4, yf - 2, 26, 1, '#2a6a80');
       break;
@@ -2561,67 +2853,143 @@ function drawShipPlayer(t){
   ctx.restore();
 }
 
+function drawNpcs(t){
+  NPCS.forEach(function(n){
+    const i = rowOfDeck(n.deck);
+    if(i < 0) return;
+    const top = TOP + i * ROW_H, fy = top + 20;
+    const x = n.x;
+    if(n.rule === 'L'){
+      R(x - 4, fy - 11, 8, 11, '#6a5a7a');
+      R(x - 3, fy - 14, 6, 4, '#e3c3a1');
+      R(x - 4, fy - 15, 8, 3, '#9a8aa8');
+    } else {
+      R(x - 4, fy - 11, 8, 11, n.color || '#3a4a5a');
+      R(x - 3, fy - 14, 6, 4, '#e3c3a1');
+      R(x - 4, fy - 15, 8, 3, '#1b1f26');
+    }
+    R(x - 2, fy - 12, 1, 1, '#0b0f14');
+    R(x + 1, fy - 12, 1, 1, '#0b0f14');
+    if(!S.talkedNpcs[n.id]){
+      const pulse = 0.4 + 0.6 * Math.abs(Math.sin(t * 3 + n.x));
+      ctx.globalAlpha = 0.5 + 0.4 * pulse;
+      C(x, top + 2, 1.6, '#9fd8e8');
+      ctx.globalAlpha = 1;
+    }
+  });
+}
+
+function drawNotes(t){
+  NOTES.forEach(function(n){
+    if(S.collectedNotes[n.id]) return;
+    const i = rowOfDeck(n.deck);
+    if(i < 0) return;
+    const top = TOP + i * ROW_H, fy = top + 20;
+    const x = n.x;
+    const pulse = 0.5 + 0.5 * Math.sin(t * 4 + n.x);
+    ctx.globalAlpha = 0.16 + 0.2 * pulse;
+    C(x, fy - 4, 8, '#f2e8c8');
+    ctx.globalAlpha = 1;
+    R(x - 4, fy - 7, 8, 6, '#f2ead6');
+    R(x - 4, fy - 7, 8, 1, '#ffffff');
+    R(x - 2, fy - 5, 4, 1, '#8a7a5a');
+    R(x - 2, fy - 3, 5, 1, '#8a7a5a');
+    R(x - 4, fy - 7, 1, 2, '#c9b78d');
+  });
+}
+
 function drawShip(t){
   // 天空
   R(0, 0, W, H, '#061018');
   const sky = ['#050b14', '#08131f', '#0b1a28', '#0e2233'];
-  sky.forEach(function(c, i){ R(0, i * 18, W, 18, c); });
+  sky.forEach(function(c, i){ R(0, i * 16, W, 16, c); });
   for(let i = 0; i < 50; i++){
-    const x = rnd(i) * W, y = rnd(i + 5) * 64;
+    const x = rnd(i) * W, y = rnd(i + 5) * 54;
     ctx.globalAlpha = 0.3 + 0.6 * Math.abs(Math.sin(t * 1.2 + i));
     R(x, y, 1, 1, '#cfe0e8');
     ctx.globalAlpha = 1;
   }
-  C(430, 24, 12, '#e9e0c4');
-  C(426, 21, 10, '#08131f');
+  C(436, 20, 11, '#e9e0c4');
+  C(432, 17, 9, '#08131f');
   ctx.globalAlpha = 0.14;
-  C(430, 24, 30, '#e9e0c4');
+  C(436, 20, 26, '#e9e0c4');
   ctx.globalAlpha = 1;
-  // 海
-  R(0, 60, W, 300, '#081824');
-  for(let i = 0; i < 14; i++){
-    const y = 64 + i * 21;
-    const off = Math.sin(t * 1.1 + i * 0.7) * 18;
-    for(let x = -60; x < W + 60; x += 76) R(x + off + (i % 2) * 38, y, 36, 2, i % 2 ? '#0d2434' : '#0a1e2c');
+  // 海面（水线 y=242）
+  R(0, 242, W, H - 242, '#071724');
+  for(let i = 0; i < 10; i++){
+    const y = 248 + i * 12;
+    const off = Math.sin(t * 1.1 + i * 0.7) * 16;
+    for(let x = -60; x < W + 60; x += 72) R(x + off + (i % 2) * 34, y, 34, 2, i % 2 ? '#0d2a3c' : '#0a2132');
   }
-  // 桥楼与烟囱
-  R(150, 22, 120, 22, '#16242e');
-  R(154, 26, 112, 9, '#0a1826');
-  for(let i = 0; i < 7; i++) R(158 + i * 16, 26, 1, 9, '#3a4a58');
-  R(144, 18, 132, 4, '#22323e');
-  R(330, 6, 34, 38, '#1e262e');
-  R(330, 12, 34, 6, '#c24a34');
-  R(330, 26, 34, 6, '#c24a34');
-  R(330, 6, 34, 2, '#3a4650');
-  R(120, 8, 2, 36, '#3a4a54');
-  R(112, 12, 18, 1, '#3a4a54');
-  R(114, 18, 14, 1, '#3a4a54');
-  // 船体侧壁
-  R(38, 36, 26, 306, '#0f1c26');
-  R(416, 36, 26, 306, '#0f1c26');
-  R(40, 36, 3, 306, '#2a3c48');
-  R(437, 36, 3, 306, '#2a3c48');
-  for(let i = 0; i < 13; i++){
-    C(51, 44 + 11 + i * 22, 2, (i % 3 === 1) ? '#4a6a7a' : '#263a46');
-    C(429, 44 + 11 + i * 22, 2, '#263a46');
+  // 桥楼、烟囱、桅杆
+  R(178, 26, 126, 18, '#16242e');
+  R(182, 30, 118, 8, '#0a1826');
+  for(let i = 0; i < 8; i++) R(185 + i * 14, 30, 1, 8, '#3a4a58');
+  R(172, 22, 138, 4, '#22323e');
+  R(294, 2, 26, 32, '#1e262e');
+  R(294, 7, 26, 5, '#c24a34');
+  R(294, 19, 26, 5, '#c24a34');
+  R(294, 2, 26, 2, '#3a4650');
+  for(let i = 0; i < 3; i++){
+    const ph = (t * 0.3 + i * 0.3) % 1;
+    ctx.globalAlpha = (1 - ph) * 0.18;
+    C(307 + Math.sin(ph * 6) * 4, 4 - ph * 10, 3 + ph * 3, '#8a959c');
+    ctx.globalAlpha = 1;
   }
-  R(64, 36, 352, 8, '#12202b');
-  R(64, 42, 352, 2, '#2a3a46');
-  // 各层
+  R(138, 8, 2, 36, '#3a4a54');
+  R(130, 12, 18, 1, '#3a4a54');
+  R(132, 18, 14, 1, '#3a4a54');
+  // 逐层船体外壳（浅色；水线以下为红色防污漆）
+  for(let i = 0; i < DECK_ROWS.length; i++){
+    const deckNo = DECK_ROWS[i], e = HULL_EXT[deckNo], top = TOP + i * ROW_H;
+    const under = top >= 242;
+    const cMain = under ? '#5c2522' : '#b9c7d0';
+    const cEdge = under ? '#401713' : '#8fa1ac';
+    R(e[0] - 7, top, e[1] - e[0] + 14, ROW_H, cMain);
+    R(e[0] - 7, top, 7, ROW_H, cEdge);
+    R(e[1], top, 7, ROW_H, cEdge);
+    const col = under ? '#d9b46a' : '#33505e';
+    if(deckNo !== 14){
+      C(e[0] - 3, top + 11, 2, col);
+      C(e[1] + 3, top + 11, 2, col);
+    }
+  }
+  // 船艏（右侧）与球鼻艏
+  ctx.fillStyle = '#b9c7d0';
+  ctx.beginPath(); ctx.moveTo(449, 176); ctx.lineTo(460, 214); ctx.lineTo(462, 240); ctx.lineTo(449, 242); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#5c2522';
+  ctx.beginPath(); ctx.moveTo(417, 330); ctx.lineTo(440, 322); ctx.lineTo(448, 330); ctx.lineTo(444, 340); ctx.lineTo(414, 342); ctx.closePath(); ctx.fill();
+  // 船艉（左侧）
+  ctx.fillStyle = '#b9c7d0';
+  ctx.beginPath(); ctx.moveTo(53, 176); ctx.lineTo(42, 214); ctx.lineTo(40, 240); ctx.lineTo(53, 242); ctx.closePath(); ctx.fill();
+  // 水下船体与龙骨
+  R(126, 330, 262, 2, '#1a0d0b');
+  R(138, 332, 238, 3, '#120a09');
+  R(152, 335, 210, 3, '#0c151d');
+  // 舵与螺旋桨
+  R(104, 334, 5, 15, '#2a3138');
+  R(96, 340, 20, 4, '#2a3138');
+  C(123, 338, 9, '#c9a558');
+  C(123, 338, 3, '#3a2a14');
+  // 各层内部
   for(let i = 0; i < DECK_ROWS.length; i++){
     drawDeckRow(t, DECK_ROWS[i], TOP + i * ROW_H);
   }
   // 11 与 13 之间的暗格（第十二层不存在）
   R(230, TOP + ROW_H * 2 - 3, 20, 4, '#05090c');
-  // 船底
-  R(38, 330, 404, 12, '#0b1620');
-  R(38, 330, 404, 2, '#24343f');
-  R(60, 342, 360, 4, '#081018');
-  // 水线
-  ctx.globalAlpha = 0.16;
-  R(0, 342, W, 10, '#1a4a5e');
+  // 水线以下淡蓝遮罩 + 水线波纹
+  ctx.fillStyle = 'rgba(8,28,44,0.16)';
+  ctx.fillRect(0, 242, W, H - 242);
+  ctx.globalAlpha = 0.3;
+  R(0, 242, W, 2, '#1d4a63');
   ctx.globalAlpha = 1;
-  // 标记与玩家
+  for(let i = 0; i < 3; i++){
+    const off = Math.sin(t * 1.6 + i) * 14;
+    for(let x = 0; x < W; x += 66) R(x + off + i * 18, 244 + i * 2, 28, 1, 'rgba(140,190,215,0.25)');
+  }
+  // NPC / 纸条 / 异象标记 / 玩家
+  drawNpcs(t);
+  drawNotes(t);
   drawMarkers(t);
   drawShipPlayer(t);
   // 夜晚
@@ -2674,10 +3042,12 @@ actBtn.addEventListener('click', function(e){
 document.addEventListener('keydown', function(e){
   const code = e.code;
   if(code === 'Escape'){
+    if(!$('writeModal').classList.contains('hidden')){ closeWriteModal(); return; }
     if(elevOpen){ closeElev(); }
     else modal.classList.add('hidden');
     return;
   }
+  if(!$('writeModal').classList.contains('hidden')) return;
   if(!modal.classList.contains('hidden')) return;
   if(elevOpen) return;
   if(S.mode === 'title'){
@@ -2720,7 +3090,21 @@ document.addEventListener('keyup', function(e){
   if(e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
 });
 
-$('startBtn').addEventListener('click', function(){ sfxClick(); startGame(); });
+function tryLandscapeLock(){
+  try{
+    if(!window.matchMedia || !window.matchMedia('(pointer:coarse)').matches) return;
+    const el = document.documentElement;
+    if(!document.fullscreenElement && el.requestFullscreen){
+      const p = el.requestFullscreen();
+      if(p && p.catch) p.catch(function(){});
+    }
+    if(screen.orientation && screen.orientation.lock){
+      const q = screen.orientation.lock('landscape');
+      if(q && q.catch) q.catch(function(){});
+    }
+  }catch(e){}
+}
+$('startBtn').addEventListener('click', function(){ tryLandscapeLock(); sfxClick(); startGame(); });
 $('againBtn').addEventListener('click', function(){ sfxClick(); startGame(); });
 $('narrative').addEventListener('click', function(){
   if(typing && typeDone) typeDone();
@@ -2730,6 +3114,7 @@ $('textBox').addEventListener('click', function(){
 });
 $('bookBtn').addEventListener('click', function(){
   sfxClick();
+  renderRulebook();
   modal.classList.remove('hidden');
 });
 $('closeBook').addEventListener('click', function(){
@@ -2738,6 +3123,11 @@ $('closeBook').addEventListener('click', function(){
 });
 modal.addEventListener('click', function(e){
   if(e.target === modal) modal.classList.add('hidden');
+});
+$('saveRuleBtn').addEventListener('click', function(){ sfxClick(); saveCustomRule(); });
+$('cancelRuleBtn').addEventListener('click', function(){ sfxClick(); closeWriteModal(); });
+$('writeModal').addEventListener('click', function(e){
+  if(e.target === $('writeModal')) closeWriteModal();
 });
 $('elevClose').addEventListener('click', function(){ sfxClick(); closeElev(); });
 elevModal.addEventListener('click', function(e){
@@ -2798,7 +3188,8 @@ function frame(now){
     if(keys.right) mx += 1;
     mx = clamp(mx, -1, 1);
     if(Math.abs(mx) > 0.2){
-      S.px = clamp(S.px + mx * 76 * dt, 72, 408);
+      const bnd = deckBounds(S.deck);
+      S.px = clamp(S.px + mx * 76 * dt, bnd[0], bnd[1]);
       S.moving = true;
       S.walkT += dt;
       S.facing = mx > 0 ? 1 : -1;
